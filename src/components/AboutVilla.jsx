@@ -1,9 +1,6 @@
 import React from 'react';
-import { Award, Compass, ShieldCheck, Waves } from 'lucide-react';
 
 export default function AboutVilla({ data }) {
-  const icons = [Waves, ShieldCheck, Compass, Award];
-
   return (
     <section id="o-nama" className="py-24 md:py-32 bg-[#EFECE6] border-y border-[#2F3A33]/5">
       <div className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -67,9 +64,7 @@ export default function AboutVilla({ data }) {
 
           {/* 4 Numbered Feature Items */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {data.points.map((point, index) => {
-              const IconComp = icons[index % icons.length];
-              return (
+            {data.points.map((point) => (
                 <article key={point.num} className="flex gap-4">
                   <span className="font-serif text-2xl font-bold text-[#C5A880] leading-none shrink-0 w-8">
                     {point.num}
@@ -83,8 +78,7 @@ export default function AboutVilla({ data }) {
                     </p>
                   </div>
                 </article>
-              );
-            })}
+            ))}
           </div>
         </div>
       </div>

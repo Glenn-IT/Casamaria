@@ -13,7 +13,10 @@ export default function LightboxModal({ image, onClose }) {
   if (!image) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fadeIn">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fadeIn"
+    >
       <button
         onClick={onClose}
         className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
@@ -22,7 +25,7 @@ export default function LightboxModal({ image, onClose }) {
         <X className="w-6 h-6" />
       </button>
 
-      <div className="max-w-5xl w-full flex flex-col items-center">
+      <div onClick={(e) => e.stopPropagation()} className="max-w-5xl w-full flex flex-col items-center">
         <div className="relative max-h-[80vh] overflow-hidden rounded-2xl shadow-2xl">
           <img
             src={image.url}

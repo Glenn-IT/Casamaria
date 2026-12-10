@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Expand, Sparkles } from 'lucide-react';
+import { Expand } from 'lucide-react';
 
 export default function GallerySection({ headerData, images, onOpenLightbox }) {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -56,8 +56,16 @@ export default function GallerySection({ headerData, images, onOpenLightbox }) {
             return (
               <figure
                 key={img.id || idx}
+                role="button"
+                tabIndex={0}
                 onClick={() => onOpenLightbox(img)}
-                className={`group relative overflow-hidden rounded-[20px] bg-stone-300 shadow-md cursor-pointer ${
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpenLightbox(img);
+                  }
+                }}
+                className={`group relative overflow-hidden rounded-[20px] bg-stone-300 shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#586B5A] ${
                   isTall ? 'sm:row-span-2' : ''
                 } ${isWide ? 'lg:col-span-2' : ''}`}
               >

@@ -7,12 +7,13 @@ export default function Hero({ data }) {
       id="pocetna"
       className="relative min-h-screen flex items-center bg-[#1F2B23] text-white overflow-hidden"
     >
-      {/* Background Image with layered gradient overlays matching original site */}
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 scale-105"
-        style={{
-          backgroundImage: `url('${data.image || "./img/villa-panoramic-pool-living.jpg"}')`,
-        }}
+      {/* Background Image with layered gradient overlays */}
+      <img
+        src={data.image || "./img/villa-panoramic-pool-living.jpg"}
+        alt="Casa Maria Beach Villa panoramic pool courtyard and open living salon in Amunitan, Gonzaga, Cagayan"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-1000 scale-105"
       />
       {/* Top and horizontal directional gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#1F2B23]/90 via-[#1F2B23]/60 to-[#1F2B23]/25" />

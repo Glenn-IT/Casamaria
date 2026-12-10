@@ -1,22 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export default function Preloader({ onComplete, subtitle = "BEACH VILLA" }) {
   const [fade, setFade] = useState(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let removeTimer;
+    const fadeTimer = setTimeout(() => {
       setFade(true);
-      setTimeout(() => {
-        if (onComplete) onComplete();
-      }, 600);
-    }, 1200);
+      removeTimer = setTimeout(() => {
+        if (onCompleteRef.current) onCompleteRef.current();
+      }, 350);
+    }, 250);
 
-    return () => clearTimeout(timer);
-  }, [onComplete]);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, []);
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F7F5F2] transition-opacity duration-700 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F7F5F2] transition-opacity duration-300 ${
         fade ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >

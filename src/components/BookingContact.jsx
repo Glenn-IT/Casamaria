@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, MessageCircle, Mail, MapPin, Calendar, Users, Send, CheckCircle2, ExternalLink, Loader2 } from 'lucide-react';
+import { Phone, MessageCircle, Mail, MapPin, Send, CheckCircle2, ExternalLink, Loader2 } from 'lucide-react';
 
 const InstagramIcon = ({ className = "w-4 h-4" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -50,13 +50,22 @@ export default function BookingContact({ data }) {
 
       if (res.ok && json && json.success) {
         setSubmitted(true);
+      } else if (json && json.message) {
+        setErrorMessage(json.message);
       } else {
-        // Fallback for offline or local preview environments
-        setSubmitted(true);
+        const isViteDev = import.meta.env.DEV && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+        if (isViteDev) {
+          setSubmitted(true);
+        } else {
+          setErrorMessage('Unable to send your inquiry right now. Please reach us directly via WhatsApp or Phone at 0956 019 3089.');
+        }
       }
     } catch (err) {
-      // Graceful fallback for local Vite dev server
-      setSubmitted(true);
+      if (import.meta.env.DEV && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+        setSubmitted(true);
+      } else {
+        setErrorMessage('Network error while sending inquiry. Please try again or contact us via WhatsApp or Phone at 0956 019 3089.');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -65,7 +74,7 @@ export default function BookingContact({ data }) {
   return (
     <section id="kontakt" className="py-24 md:py-32 bg-[#F7F5F2]">
       <div className="w-[92%] max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left Column: Narrative, Big Stat, and Direct Links */}
+        {/* Left Column: Narrative and Direct Links */}
         <div className="lg:col-span-5 flex flex-col justify-between">
           <div>
             <span className="block text-[11px] font-semibold tracking-[0.25em] text-[#586B5A] uppercase mb-4">
@@ -77,16 +86,6 @@ export default function BookingContact({ data }) {
             <p className="text-base text-[#2D2D2D]/80 leading-relaxed font-light mb-10">
               {data.description}
             </p>
-
-            {/* Big Stat Counter matching casamaria.online */}
-            <div className="p-8 rounded-[22px] bg-white border border-[#2F3A33]/5 shadow-[0_15px_45px_rgba(0,0,0,0.03)] mb-10">
-              <strong className="block font-serif text-5xl sm:text-6xl font-bold text-[#2F3A33] tracking-tight mb-1">
-                {data.statNumber}
-              </strong>
-              <span className="text-sm font-medium text-[#586B5A] uppercase tracking-wider">
-                {data.statLabel}
-              </span>
-            </div>
           </div>
 
           {/* Quick Contact Items */}
@@ -240,6 +239,8 @@ export default function BookingContact({ data }) {
                 <iframe
                   title="Casa Maria Villa Map Location"
                   src={`https://maps.google.com/maps?q=${encodeURIComponent(data.location)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                  width="100%"
+                  height="176"
                   className="w-full h-44 border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

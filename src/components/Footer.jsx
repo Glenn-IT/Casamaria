@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowUp, MessageCircle, Phone, Mail, MapPin, Shield, FileText, X } from 'lucide-react';
 
 const InstagramIcon = ({ className = "w-3.5 h-3.5" }) => (
@@ -17,6 +17,15 @@ const FacebookIcon = ({ className = "w-3.5 h-3.5" }) => (
 
 export default function Footer({ brand, navLinks, contact }) {
   const [activeModal, setActiveModal] = useState(null); // 'privacy' | 'terms' | null
+
+  useEffect(() => {
+    if (!activeModal) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveModal(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeModal]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -95,28 +104,6 @@ export default function Footer({ brand, navLinks, contact }) {
                 <FileText className="w-3.5 h-3.5 text-[#D7C7AE]" />
                 <span>Stay Terms & House Rules</span>
               </button>
-            </li>
-            <li>
-              <a
-                href="/llms.txt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors flex items-center gap-2"
-                title="AI & Agent Factsheet"
-              >
-                <span className="text-[10px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-[#D7C7AE]">TXT</span>
-                <span>AI & LLM Documentation (llms.txt)</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="/sitemap.xml"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors flex items-center gap-2 text-white/50"
-              >
-                <span>XML Sitemap</span>
-              </a>
             </li>
           </ul>
         </div>
@@ -224,8 +211,14 @@ export default function Footer({ brand, navLinks, contact }) {
 
       {/* Legal & Policies Modal */}
       {activeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="relative bg-[#F7F5F2] text-[#2F3A33] w-full max-w-2xl rounded-[24px] p-6 sm:p-8 shadow-2xl border border-white/60 max-h-[85vh] overflow-y-auto">
+        <div
+          onClick={() => setActiveModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-[#F7F5F2] text-[#2F3A33] w-full max-w-2xl rounded-[24px] p-6 sm:p-8 shadow-2xl border border-white/60 max-h-[85vh] overflow-y-auto"
+          >
             <button
               onClick={() => setActiveModal(null)}
               className="absolute top-5 right-5 p-2 rounded-full hover:bg-black/5 text-[#2F3A33] transition-colors"

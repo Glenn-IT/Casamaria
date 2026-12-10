@@ -53,60 +53,89 @@ export const villaContent = {
         title: "The Master Shoreline Suite",
         tag: "High Timber Ceilings • King Bed",
         desc: "Spacious master bedroom featuring vaulted warm wood ceilings, textured stone-wash walls, air conditioning, and minimalist bespoke furnishings with expansive natural light.",
-        sqm: "120 m²",
         capacity: "2 Guests",
-        price: "€1,200 / night",
-        image: "./img/villa-master-bedroom.jpg"
+        image: "./img/villa-master-bedroom.jpg",
+        features: [
+          "Vaulted timber ceiling with expansive natural lighting",
+          "King-size bed with crisp luxury linens",
+          "Split-type air conditioning & quiet climate control",
+          "En-suite Carrara-style marble rainfall bath",
+          "Direct access toward the pool courtyard",
+          "High-speed fiber Wi-Fi throughout the suite"
+        ]
       },
       {
         number: "02",
         title: "Private Pool Courtyard",
         tag: "Dual Pools • Night LED Illumination",
         desc: "Direct step-out access to the two-tier private swimming pool courtyard, surrounded by architectural breeze-block walls, stepping stones, and evening mood lighting.",
-        sqm: "95 m²",
         capacity: "Private Courtyard",
-        price: "Included in Villa Stay",
-        image: "./img/villa-pool-night.jpg"
+        image: "./img/villa-pool-night.jpg",
+        features: [
+          "Illuminated two-tier private swimming pool",
+          "Multi-color evening LED mood lighting",
+          "Architectural breeze-block privacy walls",
+          "Stepping stone walkway & poolside seating deck",
+          "100% exclusive to your booking group"
+        ]
       },
       {
         number: "03",
         title: "Amunitan Coastal Haven",
         tag: "Moments from the Beach • Golden Sunsets",
         desc: "Enjoy easy walking access to the secluded beach of Amunitan, where gentle coastal breezes meet golden hour skies and peaceful scenery.",
-        sqm: "Beach Access",
         capacity: "Coastal Escape",
-        price: "Short Walk to Beach",
-        image: "./img/villa-beach-sunset.jpg"
+        image: "./img/villa-beach-sunset.jpg",
+        features: [
+          "2-minute stroll to Barangay Amunitan shoreline",
+          "Peaceful coastal sunrise and sunset views",
+          "Uncrowded beach stretch in Gonzaga, Cagayan",
+          "On-site caretaker guidance for local spots"
+        ]
       },
       {
         number: "04",
         title: "The Family & Guest Suite",
         tag: "Custom Bunk Bed • Wardrobe & Vanity",
         desc: "Thoughtfully crafted family retreat featuring handcrafted dark wood bunk beds, dedicated wardrobe storage, floating vanity desk, and individual climate control.",
-        sqm: "110 m²",
         capacity: "2-4 Guests",
-        price: "€850 / night",
-        image: "./img/villa-bunk-suite.jpg"
+        image: "./img/villa-bunk-suite.jpg",
+        features: [
+          "Handcrafted dark wood bunk configuration",
+          "Built-in wardrobe & floating vanity desk",
+          "Individual split-type air conditioning",
+          "Ideal for families and small groups",
+          "High-speed fiber Wi-Fi & daily housekeeping"
+        ]
       },
       {
         number: "05",
         title: "Grand Living & Dining Salon",
         tag: "Full Glass Facade • Pool Courtyard View",
         desc: "Airy open-concept entertaining space with expansive floor-to-ceiling glass doors, solid timber dining table, woven artisanal lighting, and seamless indoor-outdoor pool flow.",
-        sqm: "180 m²",
         capacity: "Villa Common Area",
-        price: "Included in Villa Stay",
-        image: "./img/villa-panoramic-pool-living.jpg"
+        image: "./img/villa-panoramic-pool-living.jpg",
+        features: [
+          "Floor-to-ceiling glass sliding doors to pool deck",
+          "Solid timber dining table for group gatherings",
+          "Contemporary media lounge with Smart TV",
+          "Open-concept flow for family meals & relaxation",
+          "High-speed fiber Wi-Fi indoor and poolside"
+        ]
       },
       {
         number: "06",
         title: "Modern Marble Spa Bath",
         tag: "Rainfall Shower • Carrara Marble Tile",
         desc: "Contemporary en-suite sanctuary clad in polished Carrara-style marble tile, equipped with matte black thermostatic rainfall shower fixtures and luxury amenities.",
-        sqm: "85 m²",
         capacity: "Private En-suite",
-        price: "Included in Villa Stay",
-        image: "./img/villa-marble-bathroom.jpg"
+        image: "./img/villa-marble-bathroom.jpg",
+        features: [
+          "Polished Carrara-style marble tile finishes",
+          "Matte black rainfall shower fixtures",
+          "Fresh towels and curated bath essentials",
+          "Daily housekeeping and maintenance"
+        ]
       }
     ],
     about: {
@@ -118,7 +147,7 @@ export const villaContent = {
         { label: "Walk to Beach", value: "2 Mins" },
         { label: "Guest Capacity", value: "8–16" },
         { label: "Bedrooms (1 Master)", value: "4" },
-        { label: "Guest Satisfaction", value: "100%" }
+        { label: "Private Estate", value: "100%" }
       ],
       points: [
         {
@@ -129,7 +158,7 @@ export const villaContent = {
         {
           num: "02",
           title: "Uncompromising Privacy",
-          desc: "Gated private sanctuary shielded by maritime pines, lush gardens, and natural coastal topography."
+          desc: "Gated private sanctuary shielded by perimeter walls, lush coastal gardens, and quiet surroundings."
         },
         {
           num: "03",
@@ -138,8 +167,8 @@ export const villaContent = {
         },
         {
           num: "04",
-          title: "Culinary & Dining Salon",
-          desc: "Private resident kitchen preparing fresh daily catches, local organic produce, and coastal tasting meals."
+          title: "Dining & Kitchen Pavilion",
+          desc: "Open-concept dining pavilion and kitchen area designed for shared family meals and relaxed coastal gatherings."
         }
       ]
     },
@@ -310,8 +339,6 @@ export const villaContent = {
       kicker: "Contact & Inquiries",
       title: "Your secluded coastal haven awaits.",
       description: "Contact us directly for inquiries, rates, and private villa staycation details.",
-      statNumber: "500+",
-      statLabel: "discerning guests hosted with 5-star satisfaction",
       phone: "0956 019 3089",
       phoneRaw: "09560193089",
       phoneIntl: "+63 956 019 3089",
@@ -325,332 +352,6 @@ export const villaContent = {
       website: "https://casamariaph.com",
       location: "83J6+75M Amunitan, Gonzaga, Cagayan",
       mapPin: "83J6+75M Amunitan, Gonzaga, Cagayan",
-      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=83J6%2B75M+Amunitan%2C+Gonzaga%2C+Cagayan"
-    }
-  },
-
-  // Lorem Ipsum Edition (requested in note.md)
-  lorem: {
-    brand: {
-      name: "Casa Maria",
-      subtitle: "BEACH VILLA",
-      tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-      location: "Lorem Riviera, Mare Nostrum"
-    },
-    nav: [
-      { id: "pocetna", label: "Pocetna" },
-      { id: "suites", label: "Suites & Spatia" },
-      { id: "o-nama", label: "De Villa" },
-      { id: "proces", label: "Processus" },
-      { id: "galerija", label: "Pinacotheca" },
-      { id: "faq", label: "Quaestiones" },
-      { id: "kontakt", label: "Contactus" },
-    ],
-    hero: {
-      eyebrow: "EXCLUSIVA VILLA LITTORALIS • CASAMARIA",
-      titleMain: "Mare et Tranquillitas,",
-      titleSub: "In Finem Sine Fine.",
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      ctaPrimary: "Pete Reservationem",
-      ctaSecondary: "Explora Spatia",
-      image: "./img/villa-panoramic-pool-living.jpg",
-      highlights: [
-        {
-          title: "Ad Mare Directum",
-          desc: "Lorem ipsum dolor sit amet consectetur ad litora"
-        },
-        {
-          title: "Piscina Infinita Privata",
-          desc: "Duis aute irure dolor in reprehenderit in voluptate"
-        },
-        {
-          title: "Concierge et Coquus",
-          desc: "Excepteur sint occaecat cupidatat non proident"
-        }
-      ]
-    },
-    suitesSection: {
-      kicker: "Spatia & Cubicula",
-      title: "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
-      description: "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris."
-    },
-    suites: [
-      {
-        number: "01",
-        title: "Suita Principalis Marina",
-        tag: "Oceanus • Lectus Regalis",
-        desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.",
-        sqm: "120 m²",
-        capacity: "2 Hospites",
-        price: "€1,200 / nocte",
-        image: "./img/villa-master-bedroom.jpg"
-      },
-      {
-        number: "02",
-        title: "Pavilio Occasus Infinitus",
-        tag: "Piscina Privata • Solarium",
-        desc: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
-        sqm: "95 m²",
-        capacity: "2 Hospites",
-        price: "€950 / nocte",
-        image: "./img/villa-pool-night.jpg"
-      },
-      {
-        number: "03",
-        title: "Penthouse Caeleste Caeruleum",
-        tag: "Terratium Summum • Panorama",
-        desc: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.",
-        sqm: "140 m²",
-        capacity: "2-4 Hospites",
-        price: "€1,450 / nocte",
-        image: "./img/villa-beach-sunset.jpg"
-      },
-      {
-        number: "04",
-        title: "Villa Horti Mediterranei",
-        tag: "Atrium Privatum • Olivae",
-        desc: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
-        sqm: "110 m²",
-        capacity: "2-3 Hospites",
-        price: "€850 / nocte",
-        image: "./img/villa-bunk-suite.jpg"
-      },
-      {
-        number: "05",
-        title: "Aula Magna & Cenatio",
-        tag: "Hospitium • Vinotheca",
-        desc: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore.",
-        sqm: "180 m²",
-        capacity: "Spatium Commune",
-        price: "Inclusum in Tota Villa",
-        image: "./img/villa-panoramic-pool-living.jpg"
-      },
-      {
-        number: "06",
-        title: "Sanctuarium Salutis & Spa",
-        tag: "Sudatorium • Balneum Turcicum",
-        desc: "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi.",
-        sqm: "85 m²",
-        capacity: "Salus Privata",
-        price: "Inclusum in Tota Villa",
-        image: "./img/villa-marble-bathroom.jpg"
-      }
-    ],
-    about: {
-      kicker: "De Casa Maria",
-      title: "Fides aedificatur per singula minuta.",
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      image: "./img/villa-poolside-evening.jpg",
-      stats: [
-        { label: "Litus Directum", value: "85m" },
-        { label: "Villa Fundus", value: "2,400 m²" },
-        { label: "Cubicula Regalia", value: "6" },
-        { label: "Satisfactio", value: "100%" }
-      ],
-      points: [
-        {
-          num: "01",
-          title: "Locus Primarius Litoralis",
-          desc: "Lorem ipsum dolor sit amet consectetur adipiscing elit vivamus elementum."
-        },
-        {
-          num: "02",
-          title: "Secretum & Silentium",
-          desc: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum."
-        },
-        {
-          num: "03",
-          title: "Hospitium Eximium",
-          desc: "Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia."
-        },
-        {
-          num: "04",
-          title: "Ars Coquinaria Sublimis",
-          desc: "Ut enim ad minima veniam quis nostrum exercitationem ullam corporis."
-        }
-      ]
-    },
-    process: {
-      kicker: "Modus Operandi",
-      title: "Pactum simplex. Eventus immaculatus.",
-      description: "Ab initio usque ad finem, singuli gradus perspicui, celeres et vestris necessitatibus aptati sunt.",
-      steps: [
-        {
-          num: "01",
-          title: "Mitte Petitionem",
-          desc: "Lorem ipsum dolor sit amet, notifica nobis tempus, numerum hospitum et optata tua."
-        },
-        {
-          num: "02",
-          title: "Convenimus de Singulis",
-          desc: "Una eligimus diem et definimus omnia officia secundum desideria tua."
-        },
-        {
-          num: "03",
-          title: "Fruere Tranquillitate",
-          desc: "Omnia parata adveniunt ad tempus et relinquunt spatium mundum et amoenum."
-        }
-      ]
-    },
-    gallery: {
-      kicker: "Pinacotheca Litoralis",
-      title: "Spatia quibus lucem reddimus.",
-      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, aedificia litoralia et prospectus marini."
-    },
-    galleryImages: [
-      {
-        id: 1,
-        title: "Grand Living Room & Pool Horizon",
-        category: "Living",
-        span: "wide",
-        url: "./img/villa-panoramic-pool-living.jpg"
-      },
-      {
-        id: 2,
-        title: "Master Suite & Timber Ceiling",
-        category: "Suites",
-        span: "tall",
-        url: "./img/villa-master-bedroom.jpg"
-      },
-      {
-        id: 3,
-        title: "Private Courtyard Pool at Night",
-        category: "Pool & Deck",
-        span: "tall",
-        url: "./img/villa-pool-night.jpg"
-      },
-      {
-        id: 4,
-        title: "Amunitan Coastline Sunset",
-        category: "Beach",
-        span: "wide",
-        url: "./img/villa-beach-sunset.jpg"
-      },
-      {
-        id: 5,
-        title: "Artisanal Dining & Lounge Area",
-        category: "Living",
-        span: "normal",
-        url: "./img/villa-dining-living.jpg"
-      },
-      {
-        id: 6,
-        title: "Illuminated Evening Pool Deck",
-        category: "Pool & Deck",
-        span: "tall",
-        url: "./img/villa-poolside-evening.jpg"
-      },
-      {
-        id: 7,
-        title: "Golden Shoreline Sunrise",
-        category: "Beach",
-        span: "normal",
-        url: "./img/villa-beach-sunrise.jpg"
-      },
-      {
-        id: 8,
-        title: "Multi-Color LED Courtyard Pool",
-        category: "Pool & Deck",
-        span: "normal",
-        url: "./img/villa-pool-led-colors.jpg"
-      },
-      {
-        id: 9,
-        title: "Modern Marble Rainfall Bath",
-        category: "Suites",
-        span: "normal",
-        url: "./img/villa-marble-bathroom.jpg"
-      },
-      {
-        id: 10,
-        title: "Contemporary Media Lounge & Smart TV",
-        category: "Living",
-        span: "normal",
-        url: "./img/villa-living-sofa.jpg"
-      },
-      {
-        id: 11,
-        title: "Family Bunk Suite & Vanity",
-        category: "Suites",
-        span: "normal",
-        url: "./img/villa-bunk-suite.jpg"
-      },
-      {
-        id: 12,
-        title: "Master Bedroom Panoramic View",
-        category: "Suites",
-        span: "normal",
-        url: "./img/villa-bedroom-wide.jpg"
-      }
-    ],
-    promises: {
-      kicker: "Promissa Nostra",
-      title: "Fides numquam fortuita est.",
-      description: "Modus quo operamur aeque gravis est ac effectus quem post nos relinquimus.",
-      items: [
-        {
-          title: "Fidelitas",
-          desc: "Venimus tempore constituto et servamus omne pactum."
-        },
-        {
-          title: "Discretio",
-          desc: "Tua secretio et fides semper nostra prima cura est."
-        },
-        {
-          title: "Qualitas",
-          desc: "Omni spatio eadem cura consulimus, sine ullo discrimine."
-        },
-        {
-          title: "Flexibilitas",
-          desc: "Aptamus tempora et officia tuae consuetudini et necessitati."
-        }
-      ]
-    },
-    faq: {
-      kicker: "Quaestiones Frequentes",
-      title: "Omnia quae scire debes ante adventum.",
-      description: "Lorem ipsum dolor sit amet, responsa ad quaestiones communes de villa nostra.",
-      items: [
-        {
-          q: "Quis est numerus hospitum et capacitas villae?",
-          a: "Lorem ipsum dolor sit amet, villa usque ad 12 hospites in 6 cubiculis regalibus recipit."
-        },
-        {
-          q: "Num prandium matutinum et coquus privatus comprehenduntur?",
-          a: "Ita vero, cottidie prandium recens mediterraneum paratur a coquo nostro residenti."
-        },
-        {
-          q: "Quomodo transportus aeroportus vel navigium disponitur?",
-          a: "Concierge noster carros privatos vel scaphas ad transportum celerrime disponere potest."
-        },
-        {
-          q: "Num tota villa solummodo nobis reservatur?",
-          a: "Ita, tota villa 2,400 m² cum piscina et litore privatissimo solum vobis patet."
-        },
-        {
-          q: "Quae sunt condiciones adventus et discessus?",
-          a: "Adventus post horam 15:00 et discessus ante horam 11:00, cum magna flexibilitate."
-        }
-      ]
-    },
-    contact: {
-      kicker: "Contactus & Reservatio",
-      title: "Spatium tuum meretur curam eximiam.",
-      description: "Mitte nobis petitionem et quam celerrime tibi respondebimus.",
-      statNumber: "500+",
-      statLabel: "hospites contenti et beati",
-      phone: "0956 019 3089",
-      phoneRaw: "09560193089",
-      phoneIntl: "+63 956 019 3089",
-      whatsapp: "+63 956 019 3089",
-      whatsappNumber: "639560193089",
-      facebook: "https://web.facebook.com/casamariaph",
-      facebookHandle: "casamariaph",
-      instagram: "@casamariabeachvilla",
-      instagramLink: "https://www.instagram.com/casamariabeachvilla",
-      email: "reservations@casamariaph.com",
-      website: "https://casamariaph.com",
-      location: "83J6+75M Amunitan, Gonzaga, Cagayan",
       googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=83J6%2B75M+Amunitan%2C+Gonzaga%2C+Cagayan"
     }
   }

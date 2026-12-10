@@ -1,3 +1,5 @@
+Options -Indexes
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -28,9 +30,14 @@
   RewriteRule ^$ index.html [L]
 </IfModule>
 
-# Advertise llms.txt alternate resource header for AI agents
+# Security headers & AI alternate resource discovery
 <IfModule mod_headers.c>
   Header set Link '<https://casamariaph.com/llms.txt>; rel="alternate"; type="text/markdown"'
+  Header append Vary Accept
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
 # Browser & LiteSpeed Caching

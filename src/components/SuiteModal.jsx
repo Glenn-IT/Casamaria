@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Check, Users, Sparkles, ArrowRight } from 'lucide-react';
+import { X, Check, Sparkles, ArrowRight } from 'lucide-react';
 
 export default function SuiteModal({ suite, onClose }) {
   useEffect(() => {
@@ -12,19 +12,23 @@ export default function SuiteModal({ suite, onClose }) {
 
   if (!suite) return null;
 
-  const features = [
-    "Peaceful courtyard & garden views with coastal sea breeze",
-    "Private terrace access & outdoor relaxation deck",
-    "Italian marble bathroom with rainfall shower",
-    "Direct step-out to illuminated swimming pool courtyard",
-    "Dedicated caretaker and hospitality assistance",
-    "High-speed fiber Wi-Fi & Smart entertainment setup",
-    "Daily housekeeping and fresh organic amenities"
+  const features = suite.features || [
+    "Exclusive access to the gated villa compound",
+    "Direct step-out to illuminated courtyard pool",
+    "Modern Carrara-style marble bath with rainfall shower",
+    "Dedicated on-site caretaker & housekeeping",
+    "High-speed fiber Wi-Fi throughout the estate"
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto animate-fadeIn">
-      <div className="relative bg-[#F7F5F2] w-full max-w-3xl rounded-[26px] overflow-hidden shadow-2xl border border-white/60 my-8">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto animate-fadeIn"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-[#F7F5F2] w-full max-w-3xl rounded-[26px] overflow-hidden shadow-2xl border border-white/60 my-8"
+      >
         {/* Close Button */}
         <button
           onClick={onClose}

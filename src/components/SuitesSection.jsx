@@ -23,8 +23,16 @@ export default function SuitesSection({ headerData, suites, onSelectSuite }) {
           {suites.map((suite) => (
             <article
               key={suite.number}
+              role="button"
+              tabIndex={0}
               onClick={() => onSelectSuite(suite)}
-              className="group bg-white rounded-[22px] p-6 md:p-7 shadow-[0_15px_45px_rgba(0,0,0,0.04)] border border-[#2F3A33]/5 hover:border-[#586B5A]/30 hover:shadow-[0_25px_60px_rgba(47,58,51,0.12)] transition-all duration-300 flex flex-col justify-between cursor-pointer"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectSuite(suite);
+                }
+              }}
+              className="group bg-white rounded-[22px] p-6 md:p-7 shadow-[0_15px_45px_rgba(0,0,0,0.04)] border border-[#2F3A33]/5 hover:border-[#586B5A]/30 hover:shadow-[0_25px_60px_rgba(47,58,51,0.12)] transition-all duration-300 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#586B5A]"
             >
               <div>
                 {/* Image Preview with Hover Zoom */}
