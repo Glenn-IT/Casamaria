@@ -1,6 +1,6 @@
 # 🧠 Casa Maria Beach Villa — System Memory & Technical Documentation
 
-> **File:** `system_memory.md` / `system memory.md`  
+> **File:** `system_memory.md`  
 > **Last Verified:** Current System State  
 > **Environment:** Windows (PowerShell) / Node.js v24+ / XAMPP Apache  
 > **Project Directory:** `C:\xampp\htdocs\Casamaria`  
@@ -99,7 +99,7 @@ flowchart TD
   - 6-card responsive grid (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`).
   - Image cards with zoom-on-hover effect, custom tag pill, room number indicator, and guest capacity.
   - Interactive selection: Clicking any card triggers `onSelectSuite(suite)`, passing the suite object to `App.jsx` to launch `SuiteModal`.
-  - **Client Rule**: Price/rates and sqm floor measurements have been removed from the cards per client instructions in `modification-features-bugs.md`.
+  - **Client Rule**: Price/rates and sqm floor measurements have been removed from the cards per client instructions.
 
 #### 5. `SuiteModal.jsx`
 - **Purpose**: Comprehensive pop-up inspection modal for an individual suite or space.
@@ -169,10 +169,7 @@ flowchart TD
     - Includes honeypot spam protection (`website` field) and optional guest auto-reply.
     - Features animated loading state (`Loader2` spinner) and real-time confirmation UI.
 
-#### 13. `BookingModal.jsx`
-- **Purpose**: Secondary dedicated booking dialog with calendar check-in/out pickers and preselected suite binding.
-
-#### 14. `Footer.jsx`
+#### 13. `Footer.jsx`
 - **Purpose**: Site-wide footer with brand overview, complete navigation links, verified contact details, social links, and smooth scroll-to-top button (`window.scrollTo({ top: 0, behavior: 'smooth' })`).
 
 ---
@@ -209,8 +206,7 @@ villaContent = {
     promises: { kicker, title, description, items: [...] },
     faq: { kicker, title, description, items: [ { q, a } ] },
     contact: { kicker, title, description, statNumber, statLabel, phone, whatsapp, facebook, instagram, email, location, googleMapsUrl }
-  },
-  lorem: { ... } // Alternative Latin Lorem Ipsum edition (requested in note.md)
+  }
 }
 ```
 
@@ -268,7 +264,7 @@ All operational scripts are managed via [`package.json`](file:///C:/xampp/htdocs
 ## 📋 8. Client Directives, Business Rules & Modification Log
 
 1. **Suite Rates & Area (`m²`) Removal**:
-   - As documented in [`modification-features-bugs.md`](file:///C:/xampp/htdocs/Casamaria/modification-features-bugs.md), specific nightly pricing and square meter values were removed from suite cards and the suite modal in favor of direct concierge inquiry.
+   - Specific nightly pricing and square meter values were removed from suite cards and the suite modal in favor of direct concierge inquiry.
 2. **Relative Asset Paths**:
    - `vite.config.js` uses `base: './'` so all asset URLs compile to relative paths (`./assets/...`, `./img/...`). This guarantees the app functions seamlessly in subdirectories (like `/Casamaria/dist/`) without 404 asset failures.
 3. **SEO & Structured Data**:
